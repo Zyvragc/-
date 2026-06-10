@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Restaurantsites | Portfolio</title>
+
+  <!-- Premium sans-serif font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- GSAP + ScrollTrigger + Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --bg-soft: #fffcf7;
+      --black: #101010;
+      --muted: #6f6b64;
+      --line: rgba(16, 16, 16, 0.12);
+      --glass: rgba(255, 255, 255, 0.56);
+      --radius-lg: 34px;
+      --radius-md: 22px;
+      --section: clamp(88px, 12vw, 180px);
+      --container: 92vw;
+      --max: 1440px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--black);
+      overflow-x: hidden;
+      text-rendering: geometricPrecision;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.9), transparent 26%),
+        radial-gradient(circle at 85% 10%, rgba(230,219,202,0.7), transparent 28%),
+        radial-gradient(circle at 70% 85%, rgba(255,255,255,0.7), transparent 30%);
+      z-index: -2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: var(--container);
+      max-width: var(--max);
+      margin-inline: auto;
+    }
+
+    /* Cursor */
+    .cursor {
+      width: 18px;
+      height: 18px;
+      border: 1px solid rgba(16, 16, 16, 0.45);
+      border-radius: 50%;
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 9999;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+      opacity: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92vw, 1320px);
+      height: 68px;
+      z-index: 1000;
+      border: 1px solid transparent;
+      transition: height 0.45s cubic-bezier(.16, 1, .3, 1),
+                  background 0.45s cubic-bezier(.16, 1, .3, 1),
+                  border-color 0.45s cubic-bezier(.16, 1, .3, 1),
+                  box-shadow 0.45s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .navbar.scrolled {
+      height: 58px;
+      background: rgba(247, 244, 239, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-color: rgba(16, 16, 16, 0.10);
+      border-radius: 999px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: clamp(16px, 2vw, 28px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      font-size: 1.05rem;
+    }
+
+    .brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 3vw, 42px);
+      color: #1d1d1d;
+      font-size: .92rem;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      position: relative;
+      opacity: 0.82;
+      transition: opacity .3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 1px;
+      background: var(--black);
+      transition: width .35s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--black);
+      color: var(--bg);
+      font-size: .86rem;
+      font-weight: 700;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .mobile-menu {
+      display: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+
+    /* Mobile hamburger menu inspired by premium full-screen navigation */
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.18);
+      z-index: 1090;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .mobile-overlay.active {
+      pointer-events: auto;
+    }
+
+    .mobile-nav {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: #17181c;
+      color: #f7f4ef;
+      min-height: 100svh;
+      padding: clamp(24px, 6vw, 42px);
+      transform: translateX(0);
+      clip-path: circle(0px at calc(100% - 62px) 46px);
+      overflow: hidden;
+      pointer-events: none;
+      will-change: clip-path;
+    }
+
+    .mobile-nav.active {
+      pointer-events: auto;
+    }
+
+    .mobile-close {
+      position: absolute;
+      top: 26px;
+      right: 28px;
+      width: auto;
+      height: auto;
+      border: 0;
+      background: transparent;
+      color: #f7f4ef;
+      font-size: 3rem;
+      font-weight: 300;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 3;
+      transform: scale(0);
+      box-shadow: none;
+      padding: 0;
+    }
+
+    .mobile-nav-content {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: clamp(74px, 12vh, 118px);
+      padding-bottom: clamp(24px, 7vh, 74px);
+      max-width: 720px;
+      margin-inline: auto;
+    }
+
+    .mobile-nav-block,
+    .mobile-socials {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    .mobile-nav-label {
+      color: rgba(247, 244, 239, .42);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .mobile-nav-links {
+      border-top: 1px solid rgba(247, 244, 239, .16);
+      padding-top: 28px;
+      display: grid;
+      gap: 0;
+    }
+
+    .mobile-nav-links a {
+      position: relative;
+      width: fit-content;
+      color: #f7f4ef;
+      font-size: clamp(3.1rem, 13vw, 6.8rem);
+      line-height: .94;
+      letter-spacing: -0.085em;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(70px);
+      transition: padding-left .45s cubic-bezier(.16, 1, .3, 1),
+                  opacity .45s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .mobile-nav-links a:hover {
+      padding-left: 16px;
+      opacity: .72 !important;
+    }
+
+    .mobile-nav-links a.is-selected::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -58px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f7f4ef;
+      transform: translateY(-50%);
+    }
+
+    .mobile-socials {
+      border-top: 1px solid rgba(247, 244, 239, .16);
+      padding-top: 22px;
+    }
+
+    .mobile-social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .mobile-social-links a {
+      color: #f7f4ef;
+      font-size: .88rem;
+      font-weight: 600;
+      opacity: .88;
+      transition: opacity .3s ease;
+    }
+
+    .mobile-social-links a:hover {
+      opacity: .52;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+
+    /* Hero */
+    .hero {
+      min-height: 100svh;
+      padding-top: 150px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(36px, 6vw, 100px);
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: .92rem;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--black);
+    }
+
+    .split-heading {
+      font-size: clamp(3.7rem, 9.6vw, 10.8rem);
+      line-height: .88;
+      letter-spacing: -0.085em;
+      font-weight: 900;
+      max-width: 980px;
+    }
+
+    .line-wrap {
+      overflow: hidden;
+      display: block;
+    }
+
+    .line {
+      display: block;
+      transform: translateY(110%);
+    }
+
+    .hero-copy {
+      max-width: 520px;
+      margin-left: auto;
+    }
+
+    .hero-copy p {
+      font-size: clamp(1.08rem, 1.7vw, 1.55rem);
+      line-height: 1.35;
+      letter-spacing: -0.035em;
+      color: #2c2b29;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 23px;
+      border-radius: 999px;
+      border: 1px solid var(--black);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      transition: transform .25s ease, background .25s ease, color .25s ease;
+      position: relative;
+      overflow: hidden;
+      will-change: transform;
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: var(--bg);
+    }
+
+    .btn-light {
+      background: transparent;
+      color: var(--black);
+    }
+
+    .btn-light:hover {
+      background: var(--black);
+      color: var(--bg);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 500px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #dfd6c8;
+      clip-path: circle(0% at 50% 100%);
+      box-shadow: 0 40px 120px rgba(0,0,0,0.12);
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      min-height: 500px;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(10%) contrast(1.05);
+      transform: scale(1.08);
+    }
+
+    .floating-card {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      width: min(290px, 72%);
+      background: rgba(255,255,255,0.62);
+      border: 1px solid rgba(255,255,255,0.72);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.12);
+    }
+
+    .floating-card span {
+      display: block;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .floating-card strong {
+      display: block;
+      font-size: clamp(1.2rem, 2vw, 1.75rem);
+      line-height: 1.05;
+      letter-spacing: -0.06em;
+    }
+
+    .hero-bottom {
+      margin-top: 80px;
+      padding-bottom: 34px;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    .marquee {
+      overflow: hidden;
+      border-block: 1px solid var(--line);
+      padding-block: 22px;
+      margin-top: 10px;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 40px;
+      width: max-content;
+      animation: marquee 22s linear infinite;
+      color: #1b1b1b;
+      font-size: clamp(1.2rem, 2.8vw, 2.4rem);
+      letter-spacing: -0.06em;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .marquee-track span {
+      color: var(--muted);
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Sections */
+    section {
+      padding-block: var(--section);
+      position: relative;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: clamp(44px, 7vw, 96px);
+    }
+
+    .section-label {
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .section-title {
+      font-size: clamp(2.4rem, 6.3vw, 7rem);
+      line-height: .92;
+      letter-spacing: -0.08em;
+      font-weight: 900;
+    }
+
+    /* Work */
+    .work-list {
+      display: grid;
+      gap: 28px;
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      min-height: 540px;
+      border-top: 1px solid var(--line);
+      padding-top: 28px;
+      gap: clamp(24px, 4vw, 70px);
+      align-items: stretch;
+    }
+
+    .project-image {
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      clip-path: circle(0% at 50% 100%);
+      background: #ddd3c4;
+      position: relative;
+    }
+
+    .project-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.28), transparent 55%);
+      opacity: 0;
+      transition: opacity .6s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 540px;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.08);
+      transition: transform .9s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .project-card:hover .project-image img {
+      transform: scale(1.14) translateY(-10px);
+    }
+
+    .project-card:hover .project-image::after {
+      opacity: 1;
+    }
+
+    .project-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-block: 14px;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .project-title {
+      margin-top: auto;
+    }
+
+    .project-title h3 {
+      font-size: clamp(2.2rem, 5vw, 6.5rem);
+      line-height: .88;
+      letter-spacing: -0.08em;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .project-title p {
+      max-width: 540px;
+      color: #3d3b37;
+      font-size: clamp(1rem, 1.35vw, 1.3rem);
+      line-height: 1.45;
+      letter-spacing: -0.035em;
+      margin-bottom: 28px;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .service {
+      min-height: 210px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      background: rgba(255,255,255,0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .45s cubic-bezier(.16, 1, .3, 1),
+                  background .45s cubic-bezier(.16, 1, .3, 1),
+                  border-color .45s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .service:hover {
+      transform: translateY(-8px);
+      background: rgba(255,255,255,0.58);
+      border-color: rgba(16,16,16,.26);
+    }
+
+    .service-number {
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 800;
+    }
+
+    .service h3 {
+      font-size: clamp(1.25rem, 2vw, 2rem);
+      letter-spacing: -0.06em;
+      line-height: 1.05;
+    }
+
+    /* Process */
+    .process-wrap {
+      border-top: 1px solid var(--line);
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: .3fr 1fr .9fr;
+      gap: 28px;
+      padding: clamp(30px, 5vw, 62px) 0;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+
+    .process-step span {
+      color: var(--muted);
+      font-weight: 900;
+    }
+
+    .process-step h3 {
+      font-size: clamp(2.1rem, 5vw, 5.7rem);
+      line-height: .9;
+      letter-spacing: -0.08em;
+      font-weight: 900;
+    }
+
+    .process-step p {
+      color: #3d3b37;
+      line-height: 1.55;
+      font-size: clamp(1rem, 1.4vw, 1.22rem);
+      letter-spacing: -0.025em;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .price-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: clamp(26px, 3vw, 42px);
+      background: rgba(255,255,255,0.38);
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: transform .45s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .price-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .price-card.featured {
+      background: #111;
+      color: var(--bg);
+      border-color: #111;
+    }
+
+    .price-card.featured .price-muted,
+    .price-card.featured li {
+      color: rgba(247,244,239,.72);
+    }
+
+    .price-name {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 28px;
+    }
+
+    .featured .price-name {
+      color: rgba(247,244,239,.72);
+    }
+
+    .price {
+      font-size: clamp(2.8rem, 5.5vw, 6rem);
+      line-height: .9;
+      letter-spacing: -0.085em;
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+
+    .price-muted {
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.5;
+      margin-bottom: 36px;
+    }
+
+    .price-card ul {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .price-card li {
+      color: #3d3b37;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .price-card li::before {
+      content: "•";
+      margin-right: 10px;
+    }
+
+    .price-card .btn {
+      margin-top: auto;
+      width: fit-content;
+    }
+
+    .featured .btn {
+      background: var(--bg);
+      color: var(--black);
+      border-color: var(--bg);
+    }
+
+    /* Contact */
+    .contact-section {
+      padding-bottom: 50px;
+    }
+
+    .contact-panel {
+      background: #111;
+      color: var(--bg);
+      border-radius: clamp(28px, 4vw, 54px);
+      padding: clamp(30px, 6vw, 86px);
+      display: grid;
+      grid-template-columns: 1fr .78fr;
+      gap: clamp(36px, 6vw, 90px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .contact-panel::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      right: -170px;
+      top: -180px;
+    }
+
+    .contact-title {
+      font-size: clamp(3rem, 7.2vw, 8rem);
+      line-height: .88;
+      letter-spacing: -0.085em;
+      font-weight: 900;
+      max-width: 950px;
+    }
+
+    .contact-left {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 60px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .contact-actions .btn-light {
+      color: var(--bg);
+      border-color: rgba(247,244,239,.42);
+    }
+
+    .contact-actions .btn-light:hover {
+      background: var(--bg);
+      color: var(--black);
+    }
+
+    .contact-actions .btn-dark {
+      background: var(--bg);
+      color: var(--black);
+      border-color: var(--bg);
+    }
+
+    .form {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 30px;
+      padding: 24px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form input,
+    .form textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      color: var(--bg);
+      border-radius: 18px;
+      padding: 16px 18px;
+      outline: none;
+      transition: border-color .25s ease, background .25s ease;
+    }
+
+    .form textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .form input::placeholder,
+    .form textarea::placeholder {
+      color: rgba(247,244,239,.52);
+    }
+
+    .form input:focus,
+    .form textarea:focus {
+      border-color: rgba(255,255,255,0.46);
+      background: rgba(255,255,255,0.11);
+    }
+
+    .footer {
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .section-head,
+      .project-card,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        margin-left: 0;
+      }
+
+      .hero-visual {
+        min-height: 420px;
+      }
+
+      .hero-visual img {
+        min-height: 420px;
+      }
+
+      .project-info {
+        gap: 50px;
+      }
+
+      .services-grid,
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-step {
+        grid-template-columns: .3fr 1fr;
+      }
+
+      .process-step p {
+        grid-column: 2;
+      }
+
+      .cursor {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      :root {
+        --container: 90vw;
+        --section: 92px;
+      }
+
+      .navbar {
+        top: 12px;
+      }
+
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .mobile-menu {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding-top: 122px;
+      }
+
+      .split-heading {
+        font-size: clamp(3.15rem, 17vw, 5.6rem);
+      }
+
+      .hero-bottom {
+        flex-direction: column;
+        margin-top: 44px;
+      }
+
+      .services-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        min-height: auto;
+      }
+
+      .project-image img,
+      .project-image {
+        min-height: 360px;
+      }
+
+      .project-meta {
+        font-size: .78rem;
+      }
+
+      .process-step {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .process-step p {
+        grid-column: auto;
+      }
+
+      .contact-panel {
+        border-radius: 30px;
+      }
+
+      .contact-actions {
+        flex-direction: column;
+      }
+
+      .contact-actions .btn {
+        width: 100%;
+      }
+    }
+    
+    .brand-name {
+  display: inline-block;
+  color: var(--black);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.04em;
+}
+  </style>
+</head>
+
+<body>
+  <div class="cursor"></div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand magnetic">
+        <span class="brand-mark">
+        <img src="logo.png" alt="Zyvra">
+      </span>
+      </span class:"brand-name">Zyvra</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+
+      <a href="#contact" class="nav-cta magnetic">Start a project</a>
+      <button class="mobile-menu" aria-label="Open menu" aria-expanded="false"><span class="menu-dot"></span> Menu</button>
+    </div>
+  </header>
+
+  <div class="mobile-overlay" aria-hidden="true"></div>
+
+  <aside class="mobile-nav" aria-hidden="true">
+    <button class="mobile-close" aria-label="Close menu">×</button>
+
+    <div class="mobile-nav-content">
+      <div class="mobile-nav-block">
+        <p class="mobile-nav-label">NAVIGATION</p>
+        <nav class="mobile-nav-links">
+          <a href="#home">Home</a>
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="mobile-socials">
+        <p class="mobile-nav-label">SOCIALS</p>
+        <div class="mobile-social-links">
+          <a href="https://www.instagram.com/zyvra.ma?igsh=ZTRhbGZkenJvMjg0">Instagram</a>
+          <a href="#">TikTok</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow reveal">Premium website for your business</div>
+
+            <h1 class="split-heading" aria-label="I build premium websites for your business.">
+              <span class="line-wrap"><span class="line">I build</span></span>
+              <span class="line-wrap"><span class="line">premium websites</span></span>
+              <span class="line-wrap"><span class="line">for your</span></span>
+              <span class="line-wrap"><span class="line">business.</span></span>
+            </h1>
+          </div>
+
+          <div class="hero-copy reveal">
+            <p>
+              Digital menus, reservations, WhatsApp orders, Google Maps, QR codes,
+              and responsive design for modern businesses.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#work" class="btn btn-dark magnetic">View Work</a>
+              <a href="#contact" class="btn btn-light magnetic">Contact Me</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-bottom reveal">
+          <span>Available for restaurant's & coffee's projects</span>
+          <span>Strategy · Design · Development · Launch</span>
+        </div>
+
+        <div class="hero-visual circle-reveal">
+          <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1600&q=80" alt="Elegant restaurant interior placeholder image">
+          <div class="floating-card">
+            <span>Included features</span>
+            <strong>Menu, reservations, WhatsApp orders and QR code access.</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div>Digital Menus <span>•</span> Reservations <span>•</span> WhatsApp Orders <span>•</span> QR Codes <span>•</span> Google Maps <span>•</span></div>
+        <div>Digital Menus <span>•</span> Reservations <span>•</span> WhatsApp Orders <span>•</span> QR Codes <span>•</span> Google Maps <span>•</span></div>
+      </div>
+    </div>
+
+    <section id="work" class="work">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label reveal">Selected Work</div>
+          <h2 class="section-title reveal">Three polished demos for modern brands.</h2>
+        </div>
+
+        <div class="work-list">
+          <article class="project-card reveal">
+            <div class="project-image circle-reveal">
+              <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1500&q=80" alt="Restaurant website demo placeholder">
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span>Restaurantsite</span>
+                <span>2026</span>
+              </div>
+              <div class="project-title">
+                <h3>Restaurant</h3>
+                <p>A refined restaurant website with a digital menu, reservation CTA, Google Maps section, and elegant visual storytelling.</p>
+                <a href="https://zyvragc.github.io/Resto/" class="btn btn-light magnetic">View Demo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-image circle-reveal">
+              <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1500&q=80" alt="Coffee Shop website demo placeholder">
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span>Coffee Website</span>
+                <span>2026</span>
+              </div>
+              <div class="project-title">
+                <h3>Coffee Shop</h3>
+                <p>A clean coffee experience designed for mobile visitors, including menu browsing, social links, location, and WhatsApp orders.</p>
+                <a href="#" class="btn btn-light magnetic">View Demo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-image circle-reveal">
+              <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1500&q=80" alt="FastFood website placeholder">
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span>FastFood</span>
+                <span>2026</span>
+              </div>
+              <div class="project-title">
+                <h3>FastFood</h3>
+                <p>A conversion-focused fast food landing page with direct ordering, bold product sections, QR menu access, and responsive UI.</p>
+                <a href="#" class="btn btn-light magnetic">View Demo</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label reveal">Process</div>
+          <h2 class="section-title reveal">A simple process from idea to launch.</h2>
+        </div>
+
+        <div class="process-wrap">
+          <div class="process-step reveal">
+            <span>01</span>
+            <h3>Discover</h3>
+            <p>We define the restaurant concept, audience, menu structure, booking flow, and the most important business goals.</p>
+          </div>
+          <div class="process-step reveal">
+            <span>02</span>
+            <h3>Design</h3>
+            <p>I create a clean visual direction with premium typography, strong spacing, and a mobile-first layout.</p>
+          </div>
+          <div class="process-step reveal">
+            <span>03</span>
+            <h3>Customize</h3>
+            <p>The website is adapted with your menu, images, Google Maps, WhatsApp links, social links, and brand details.</p>
+          </div>
+          <div class="process-step reveal">
+            <span>04</span>
+            <h3>Launch</h3>
+            <p>The final website is optimized, responsive, tested on devices, and prepared for real customers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label reveal">Pricing</div>
+          <h2 class="section-title reveal">Flexible packages for different business stages.</h2>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card reveal">
+            <div class="price-name">Starter</div>
+            <div class="price">from $300</div>
+            <p class="price-muted">Perfect for a simple premium online presence.</p>
+            <ul>
+              <li>One-page website</li>
+              <li>Digital menu section</li>
+              <li>WhatsApp contact button</li>
+              <li>Mobile responsive design</li>
+            </ul>
+            <a href="#contact" class="btn btn-light magnetic">Choose Starter</a>
+          </div>
+
+          <div class="price-card featured reveal">
+            <div class="price-name">Pro</div>
+            <div class="price">from $600</div>
+            <p class="price-muted">For restaurants and cafés that want a stronger conversion-focused website.</p>
+            <ul>
+              <li>Multi-section premium website</li>
+              <li>Menu, reservation, and map</li>
+              <li>QR code menu support</li>
+              <li>Custom visual direction</li>
+            </ul>
+            <a href="#contact" class="btn magnetic">Choose Pro</a>
+          </div>
+
+          <div class="price-card reveal">
+            <div class="price-name">Premium</div>
+            <div class="price">from $999</div>
+            <p class="price-muted">For a high-end creative website with refined animations and custom sections.</p>
+            <ul>
+              <li>Advanced animated experience</li>
+              <li>Custom branding system</li>
+              <li>Gallery and campaign sections</li>
+              <li>Launch support and polish</li>
+            </ul>
+            <a href="#contact" class="btn btn-light magnetic">Choose Premium</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-left">
+            <h2 class="contact-title">Ready to build a premium web for your business with me?</h2>
+            <div class="contact-actions">
+              <a href="https://wa.me/+212779116293" class="btn btn-dark magnetic">WhatsApp Me</a>
+              <a href="mailto:nexxx1oe@gmail.com" class="btn btn-light magnetic">nexxx1oe@gmail.com</a>
+            </div>
+          </div>
+
+          <form class="form">
+            <div class="form-group">
+              <input type="text" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" placeholder="Email address" required>
+            </div>
+            <div class="form-group">
+              <input type="text" placeholder="Restaurant or café name">
+            </div>
+            <div class="form-group">
+              <textarea placeholder="Tell me about your project"></textarea>
+            </div>
+            <button type="submit" class="btn btn-dark magnetic">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Zyvra Agency.</span>
+      <div class="socials">
+        <a href="https://www.instagram.com/zyvra.ma?igsh=ZTRhbGZkenJvMjg0">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* Smooth scrolling with Lenis */
+    const lenis = new Lenis({
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+
+    gsap.ticker.lagSmoothing(0);
+
+    /* Navbar scroll state */
+    const navbar = document.querySelector(".navbar");
+
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 40);
+    });
+
+    /* Page load split heading animation */
+    gsap.to(".line", {
+      y: 0,
+      duration: 1.25,
+      ease: "power4.out",
+      stagger: 0.12,
+      delay: 0.18
+    });
+
+    gsap.to(".hero .reveal", {
+      opacity: 1,
+      y: 0,
+      duration: 1.1,
+      ease: "power4.out",
+      stagger: 0.12,
+      delay: 0.55
+    });
+
+    gsap.to(".hero-visual", {
+      clipPath: "circle(150% at 50% 100%)",
+      duration: 1.45,
+      ease: "power4.inOut",
+      delay: 0.72
+    });
+
+    gsap.to(".hero-visual img", {
+      scale: 1,
+      duration: 1.6,
+      ease: "power4.out",
+      delay: 0.72
+    });
+
+    /* Generic reveals */
+    gsap.utils.toArray("section:not(.hero) .reveal").forEach((el) => {
+      gsap.to(el, {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        ease: "power4.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 86%",
+          once: true
+        }
+      });
+    });
+
+    /* Circle image reveals */
+    gsap.utils.toArray(".project-image.circle-reveal").forEach((imageWrap) => {
+      const img = imageWrap.querySelector("img");
+
+      gsap.to(imageWrap, {
+        clipPath: "circle(150% at 50% 100%)",
+        duration: 1.25,
+        ease: "power4.inOut",
+        scrollTrigger: {
+          trigger: imageWrap,
+          start: "top 82%",
+          once: true
+        }
+      });
+
+      gsap.to(img, {
+        scale: 1,
+        duration: 1.4,
+        ease: "power4.out",
+        scrollTrigger: {
+          trigger: imageWrap,
+          start: "top 82%",
+          once: true
+        }
+      });
+    });
+
+    /* Subtle parallax on project images */
+    gsap.utils.toArray(".project-image img").forEach((img) => {
+      gsap.to(img, {
+        yPercent: -8,
+        ease: "none",
+        scrollTrigger: {
+          trigger: img.closest(".project-card"),
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true
+        }
+      });
+    });
+
+    /* Magnetic buttons */
+    const magneticItems = document.querySelectorAll(".magnetic");
+
+    magneticItems.forEach((item) => {
+      item.addEventListener("mousemove", (e) => {
+        const rect = item.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+
+        gsap.to(item, {
+          x: x * 0.22,
+          y: y * 0.22,
+          duration: 0.45,
+          ease: "power3.out"
+        });
+      });
+
+      item.addEventListener("mouseleave", () => {
+        gsap.to(item, {
+          x: 0,
+          y: 0,
+          duration: 0.7,
+          ease: "elastic.out(1, 0.35)"
+        });
+      });
+    });
+
+    /* Cursor */
+    const cursor = document.querySelector(".cursor");
+
+    if (window.matchMedia("(pointer: fine)").matches) {
+      window.addEventListener("mousemove", (e) => {
+        gsap.to(cursor, {
+          opacity: 1,
+          x: e.clientX,
+          y: e.clientY,
+          duration: 0.25,
+          ease: "power2.out"
+        });
+      });
+
+      document.querySelectorAll("a, button, .project-card").forEach((el) => {
+        el.addEventListener("mouseenter", () => {
+          gsap.to(cursor, {
+            width: 56,
+            height: 56,
+            duration: 0.3,
+            ease: "power3.out"
+          });
+        });
+
+        el.addEventListener("mouseleave", () => {
+          gsap.to(cursor, {
+            width: 18,
+            height: 18,
+            duration: 0.3,
+            ease: "power3.out"
+          });
+        });
+      });
+    }
+
+
+    /* Premium full-screen hamburger menu - small circle reveal animation */
+    const menuButton = document.querySelector(".mobile-menu");
+    const mobileNav = document.querySelector(".mobile-nav");
+    const mobileOverlay = document.querySelector(".mobile-overlay");
+    const mobileClose = document.querySelector(".mobile-close");
+    const mobileLinks = document.querySelectorAll(".mobile-nav-links a, .mobile-social-links a");
+    let menuIsOpen = false;
+
+    function getCircleOrigin() {
+      const rect = menuButton.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      return `${x}px ${y}px`;
+    }
+
+    function getCircleSize() {
+      const rect = menuButton.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+
+      const distances = [
+        Math.hypot(x, y),
+        Math.hypot(window.innerWidth - x, y),
+        Math.hypot(x, window.innerHeight - y),
+        Math.hypot(window.innerWidth - x, window.innerHeight - y)
+      ];
+
+      return Math.ceil(Math.max(...distances) + 90);
+    }
+
+    function resetMenuItems() {
+      gsap.set(".mobile-close", { scale: 0.85, rotate: -45, opacity: 0 });
+      gsap.set(".mobile-nav-block", { opacity: 0, y: 36 });
+      gsap.set(".mobile-socials", { opacity: 0, y: 26 });
+      gsap.set(".mobile-nav-links a", { opacity: 0, y: 66 });
+    }
+
+    function openMobileMenu() {
+      if (menuIsOpen) return;
+      menuIsOpen = true;
+
+      const origin = getCircleOrigin();
+      const size = getCircleSize();
+
+      mobileNav.classList.add("active");
+      mobileOverlay.classList.add("active");
+      document.body.classList.add("menu-open");
+      menuButton.setAttribute("aria-expanded", "true");
+      mobileNav.setAttribute("aria-hidden", "false");
+      mobileOverlay.setAttribute("aria-hidden", "false");
+
+      gsap.killTweensOf([mobileNav, mobileOverlay, ".mobile-close", ".mobile-nav-block", ".mobile-socials", ".mobile-nav-links a"]);
+      resetMenuItems();
+
+      const tl = gsap.timeline({ defaults: { ease: "expo.inOut" } });
+
+      tl.set(mobileNav, {
+          pointerEvents: "auto",
+          clipPath: `circle(0px at ${origin})`
+        })
+        .set(mobileOverlay, { pointerEvents: "auto", opacity: 0 })
+        .to(mobileOverlay, {
+          opacity: 1,
+          duration: 0.25,
+          ease: "power2.out"
+        }, 0)
+        .to(mobileNav, {
+          clipPath: `circle(${size}px at ${origin})`,
+          duration: 1.02,
+          ease: "expo.inOut"
+        }, 0)
+        .to(".mobile-close", {
+          scale: 1,
+          rotate: 0,
+          opacity: 1,
+          duration: 0.48,
+          ease: "power4.out"
+        }, 0.42)
+        .to(".mobile-nav-block", {
+          opacity: 1,
+          y: 0,
+          duration: 0.58,
+          ease: "power4.out"
+        }, 0.48)
+        .to(".mobile-nav-links a", {
+          opacity: 1,
+          y: 0,
+          duration: 0.78,
+          ease: "power4.out",
+          stagger: 0.058
+        }, 0.52)
+        .to(".mobile-socials", {
+          opacity: 1,
+          y: 0,
+          duration: 0.55,
+          ease: "power4.out"
+        }, 0.78);
+    }
+
+    function closeMobileMenu() {
+      if (!menuIsOpen) return;
+      menuIsOpen = false;
+
+      const origin = getCircleOrigin();
+      const size = getCircleSize();
+
+      menuButton.setAttribute("aria-expanded", "false");
+      mobileNav.setAttribute("aria-hidden", "true");
+      mobileOverlay.setAttribute("aria-hidden", "true");
+
+      gsap.killTweensOf([mobileNav, mobileOverlay, ".mobile-close", ".mobile-nav-block", ".mobile-socials", ".mobile-nav-links a"]);
+
+      const tl = gsap.timeline({
+        defaults: { ease: "expo.inOut" },
+        onComplete: () => {
+          mobileNav.classList.remove("active");
+          mobileOverlay.classList.remove("active");
+          document.body.classList.remove("menu-open");
+          gsap.set(mobileNav, {
+            pointerEvents: "none",
+            clipPath: `circle(0px at ${origin})`
+          });
+          gsap.set(mobileOverlay, { pointerEvents: "none", opacity: 0 });
+          resetMenuItems();
+        }
+      });
+
+      tl.set(mobileNav, {
+          clipPath: `circle(${size}px at ${origin})`
+        })
+        .to(".mobile-nav-links a", {
+          opacity: 0,
+          y: -38,
+          duration: 0.30,
+          ease: "power3.in",
+          stagger: 0.026
+        }, 0)
+        .to(".mobile-socials", {
+          opacity: 0,
+          y: -16,
+          duration: 0.26,
+          ease: "power3.in"
+        }, 0.04)
+        .to(".mobile-nav-block", {
+          opacity: 0,
+          y: -20,
+          duration: 0.30,
+          ease: "power3.in"
+        }, 0.08)
+        .to(".mobile-close", {
+          scale: 0.85,
+          rotate: 45,
+          opacity: 0,
+          duration: 0.26,
+          ease: "power3.in"
+        }, 0.06)
+        .to(mobileNav, {
+          clipPath: `circle(0px at ${origin})`,
+          duration: 0.92,
+          ease: "expo.inOut"
+        }, 0.16)
+        .to(mobileOverlay, {
+          opacity: 0,
+          duration: 0.28,
+          ease: "power2.out"
+        }, 0.55);
+    }
+
+    menuButton.addEventListener("click", openMobileMenu);
+    mobileClose.addEventListener("click", closeMobileMenu);
+    mobileOverlay.addEventListener("click", closeMobileMenu);
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        if (link.classList.contains("mobile-social-links")) return;
+
+        document.querySelectorAll(".mobile-nav-links a").forEach((navLink) => {
+          navLink.classList.remove("is-selected");
+        });
+
+        if (link.closest(".mobile-nav-links")) {
+          link.classList.add("is-selected");
+        }
+
+        closeMobileMenu();
+      });
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMobileMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (menuIsOpen) {
+        const origin = getCircleOrigin();
+        const size = getCircleSize();
+        gsap.set(mobileNav, { clipPath: `circle(${size}px at ${origin})` });
+      }
+    });
+
+
+    /* Contact form demo behavior */
+    document.querySelector(".form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Demo form only. Connect this to Formspree, EmailJS, or your backend.");
+    });
+  </script>
+</body>
+</html>
